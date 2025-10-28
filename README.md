@@ -20,6 +20,7 @@ Carts are saved in the `downloads/` folder. File names follow the pattern `NNN -
 
 - `-o, --output PATH` – destination directory (default: `downloads`).
 - `--limit N` – download only the first `N` carts (handy for quick tests).
+- `--rank N` – download only the cart at rank `N` (repeat option to pick multiple ranks).
 - `--delay SECONDS` – pause between downloads (default: `0.3` seconds).
 - `--force` – overwrite existing cart files.
 - `--no-rank-prefix` – save files without the numeric ranking prefix.
@@ -28,6 +29,12 @@ Example: fetch the first five carts into `carts/` with no delay between requests
 
 ```powershell
 python pico8_top200_downloader.py --limit 5 -o carts --delay 0
+```
+
+Example: download only the cart at rank 42 without the numeric prefix.
+
+```powershell
+python pico8_top200_downloader.py --rank 42 --no-rank-prefix
 ```
 
 ## Notes

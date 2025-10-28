@@ -52,8 +52,8 @@ class Top200Parser(HTMLParser):
             if (
                 not self._in_card
                 and "card" in class_tokens
-                and "bg-dark" in class_tokens
                 and "text-center" in class_tokens
+                and "text-white" in class_tokens
             ):
                 self._in_card = True
                 self._card_depth = 1
@@ -173,6 +173,13 @@ def cli_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
         help="Only download the first N carts (useful for testing).",
     )
     parser.add_argument(
+        "--rank",
+        type=int,
+        action="append",
+        dest="ranks",
+        help="Download only the game at the given rank (can be used multiple times).",
+    )
+    parser.add_argument(
         "--delay",
         type=float,
         default=DEFAULT_DELAY,
@@ -204,6 +211,16 @@ def main(argv: Optional[List[str]] = None) -> int:
         print("No cards were parsed from the Top 200 page.", file=sys.stderr)
         return 1
 
+    if args.ranks:
+        rank_set = {rank for rank in args.ranks if rank and rank > 0}
+        cards = [card for card in cards if card.rank in rank_set]
+        missing = sorted(rank_set - {card.rank for card in cards})
+        if missing:
+            print(
+                f"Warning: unable to find ranks {', '.join(str(r) for r in missing)} "
+                "on the Top 200 page.",
+                file=sys.stderr,
+            )
     if args.limit is not None and args.limit > 0:
         cards = cards[: args.limit]
 
